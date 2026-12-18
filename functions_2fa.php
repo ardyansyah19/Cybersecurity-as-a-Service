@@ -1,14 +1,4 @@
 <?php
-/**
- * functions_2fa.php
- * -----------------------------------------------------
- * Two-Factor Authentication berbasis TOTP (RFC 6238),
- * kompatibel dengan Google Authenticator / Microsoft Authenticator / Authy.
- *
- * Secret 2FA disimpan TERENKRIPSI (AES-256-GCM, TOTP_MASTER_KEY) di kolom
- * users.two_factor_secret — tidak pernah plaintext di database.
- * -----------------------------------------------------
- */
 
 require_once __DIR__ . '/functions.php';
 
