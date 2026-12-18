@@ -1,17 +1,7 @@
 <?php
-/**
- * functions.php
- * -----------------------------------------------------
- * Kumpulan fungsi keamanan yang dipakai berulang:
- * CSRF token, rate limiting, validasi input, audit log.
- * -----------------------------------------------------
- */
 
 require_once __DIR__ . '/config.php';
 
-/* =====================================================
- * PRIMITIF KRIPTOGRAFI (dipakai bersama: dokumen & 2FA)
- * ===================================================== */
 function aes_encrypt(string $plaintext, string $key): array
 {
     $iv  = random_bytes(12); // 96-bit IV standar untuk GCM
