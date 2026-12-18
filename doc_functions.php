@@ -1,20 +1,4 @@
 <?php
-/**
- * doc_functions.php
- * -----------------------------------------------------
- * Fitur berbagi dokumen terenkripsi (envelope encryption).
- *
- * Alur:
- *  1. File asli dienkripsi dengan DEK (Data Encryption Key) acak, AES-256-GCM.
- *  2. DEK dibungkus 2x secara independen:
- *     a) pw_wrapped_dek   -> dibuka pakai kunci turunan dari PASSWORD dokumen (PBKDF2)
- *     b) owner_wrapped_dek -> dibuka pakai MASTER KEY server (khusus owner yang sudah login)
- *  3. File asli, DEK asli, dan password TIDAK PERNAH disimpan di database/disk.
- *
- * Jadi kalau database bocor: penyerang masih perlu password dokumen ATAU
- * master key server (yang ada di ENV, terpisah dari DB) untuk buka isi file.
- * -----------------------------------------------------
- */
 
 require_once __DIR__ . '/functions.php';
 // Catatan: aes_encrypt(), aes_decrypt(), derive_key_from_password() sekarang
