@@ -1,12 +1,7 @@
 <?php
 
 require_once __DIR__ . '/functions.php';
-// Catatan: aes_encrypt(), aes_decrypt(), derive_key_from_password() sekarang
-// didefinisikan di functions.php (dipakai bersama fitur dokumen & 2FA).
 
-/* =====================================================
- * VALIDASI FILE UPLOAD
- * ===================================================== */
 function validate_uploaded_file(array $file): array
 {
     $errors = [];
