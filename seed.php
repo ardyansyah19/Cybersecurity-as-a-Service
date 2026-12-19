@@ -1,15 +1,4 @@
 <?php
-/**
- * seed.php
- * -----------------------------------------------------
- * Jalankan SEKALI dari CLI untuk mengisi/mereset password
- * dummy user dengan hash yang valid & benar-benar cocok.
- *
- *   php seed.php
- *
- * JANGAN taruh file ini di server produksi.
- * -----------------------------------------------------
- */
 
 require_once __DIR__ . '/config.php';
 
