@@ -15,16 +15,13 @@ define('DB_PASS', getenv('DB_PASS') ?: 'ganti_dengan_password_kuat');
 define('DB_CHARSET', 'utf8mb4');
 
 // ---- Pengaturan keamanan aplikasi ----
-define('MAX_LOGIN_ATTEMPTS', 5);       // maksimal percobaan gagal
-define('LOCKOUT_DURATION_MIN', 15);    // menit akun dikunci setelah gagal berulang
-define('RATE_LIMIT_WINDOW_MIN', 10);   // jendela waktu untuk hitung percobaan per-IP
-define('RATE_LIMIT_MAX_PER_IP', 20);   // batas percobaan login per-IP dalam window
-define('SESSION_LIFETIME', 30 * 60);   // auto-logout setelah 30 menit idle
+define('MAX_LOGIN_ATTEMPTS', 5);       
+define('LOCKOUT_DURATION_MIN', 15);
+define('RATE_LIMIT_WINDOW_MIN', 10);   
+define('RATE_LIMIT_MAX_PER_IP', 20);   
+define('SESSION_LIFETIME', 30 * 60);   
 define('PEPPER', getenv('APP_PEPPER') ?: 'GANTI_INI_DENGAN_STRING_RAHASIA_PANJANG_DAN_ACAK');
 
-// ---- Pengaturan fitur dokumen terenkripsi ----
-// MASTER_KEY harus 32 byte biner (untuk AES-256), simpan base64 di ENV.
-// Generate sekali: php -r "echo base64_encode(random_bytes(32));"
 $rawMasterKey = getenv('DOC_MASTER_KEY')
     ? base64_decode(getenv('DOC_MASTER_KEY'))
     : hash('sha256', 'GANTI_INI_JUGA_DENGAN_MASTER_KEY_RAHASIA_SERVER', true); // fallback DEV ONLY
