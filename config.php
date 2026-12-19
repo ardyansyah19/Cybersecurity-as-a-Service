@@ -78,12 +78,6 @@ if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity']) >
 }
 $_SESSION['last_activity'] = time();
 
-// =====================================================
-// Session binding ke User-Agent — mitigasi pencurian cookie session.
-// Kalau cookie dicuri lalu dipakai dari browser/perangkat lain, User-Agent
-// hampir pasti berbeda -> session langsung dipaksa logout.
-// (Bukan proteksi sempurna, tapi menaikkan biaya serangan secara nyata.)
-// =====================================================
 $currentUaHash = hash('sha256', $_SERVER['HTTP_USER_AGENT'] ?? 'unknown');
 if (!isset($_SESSION['ua_hash'])) {
     $_SESSION['ua_hash'] = $currentUaHash;
