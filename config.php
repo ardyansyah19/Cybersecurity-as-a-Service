@@ -129,13 +129,6 @@ if (isset($_SERVER['HTTPS'])) {
     header('Strict-Transport-Security: max-age=63072000; includeSubDomains; preload');
 }
 <?php
-/**
- * config.php
- * -----------------------------------------------------
- * Konfigurasi koneksi database (PDO + prepared statements)
- * dan pengaturan session yang keras (hardened).
- * -----------------------------------------------------
- */
 
 // ---- Jangan tampilkan error detail di production ----
 error_reporting(E_ALL);
