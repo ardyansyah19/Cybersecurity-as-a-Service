@@ -101,11 +101,7 @@ try {
     die('Terjadi kesalahan pada server. Silakan coba lagi nanti.');
 }
 
-// =====================================================
-// Security headers (kirim di setiap request)
-// =====================================================
-// Nonce unik per-request untuk CSP -> hilangkan kebutuhan 'unsafe-inline' pada script.
-// Semua tag <script> inline WAJIB pakai nonce ini: <script nonce="<?= csp_nonce() ?>">
+?>">
 $GLOBALS['__CSP_NONCE'] = base64_encode(random_bytes(16));
 
 function csp_nonce(): string
