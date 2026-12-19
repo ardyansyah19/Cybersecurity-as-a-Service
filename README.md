@@ -159,21 +159,3 @@ secure-login/
 ├── storage/                    # (dibuat otomatis) file terenkripsi, diblokir via .htaccess
 └── .htaccess                   # blokir akses langsung ke file sensitif
 ```
-
-## Catatan Sebelum Produksi
-
-- Ganti `APP_PEPPER` dengan string acak panjang (≥32 karakter) dan simpan di secrets manager, bukan di repo.
-- Aktifkan HTTPS dan uncomment baris pemaksaan HTTPS di `.htaccess`.
-- Pertimbangkan menambahkan **2FA (TOTP)** — kolom `two_factor_secret` sudah disediakan di skema.
-- Pertimbangkan CAPTCHA (misal Cloudflare Turnstile) setelah beberapa kali gagal login.
-- Pastikan ekstensi `pdo_mysql` terpasang di server (`sudo apt install php-mysql` di Ubuntu/Debian).
-- Batasi hak akses user MySQL (`db_user`) hanya ke database ini, jangan pakai akun root.
-- ✅ Sudah diterapkan: auto-rehash password (`password_needs_rehash`) & honeypot anti-bot di form login.
-- **`DOC_MASTER_KEY` adalah kunci paling sensitif di seluruh sistem** — simpan di secrets manager (mis. AWS Secrets Manager/Vault), rotasi berkala, dan JANGAN pernah commit ke Git.
-- Pastikan modul PHP `sodium` dan `openssl` aktif di server (`php -m | grep -E "sodium|openssl"`).
-- Pertimbangkan batasi `max_downloads` per dokumen dan kirim notifikasi email ke owner tiap kali dokumen diunduh.
-- Untuk kebutuhan compliance lebih tinggi, tambahkan penghapusan otomatis (cron) untuk dokumen yang sudah `expires_at` terlewati.
-- **`forgot_password.php` saat ini menampilkan link reset di layar** (mode demo tanpa server email). Di produksi, kirim link itu lewat email sungguhan (SMTP/SES/SendGrid) dan HAPUS blok `$devResetLink` dari kode.
-- Simpan `TOTP_MASTER_KEY` terpisah dari `DOC_MASTER_KEY` di secrets manager — kalau salah satu bocor, yang lain tetap aman.
-- Pertimbangkan menambahkan opsi "ingat perangkat ini selama 30 hari" untuk 2FA supaya user tidak harus input kode setiap login (dengan token perangkat terpisah, bukan menonaktifkan 2FA).
-- Session binding ke User-Agent bisa memicu false positive kalau browser auto-update mengubah UA string; pertimbangkan mengurangi ke binding yang lebih longgar (mis. hanya keluarga browser) kalau ini mengganggu UX di produksi.
