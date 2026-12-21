@@ -13,10 +13,6 @@ function aes_encrypt(string $plaintext, string $key): array
     return ['ciphertext' => $ciphertext, 'iv' => $iv, 'tag' => $tag];
 }
 
-/**
- * Mengembalikan plaintext, atau false jika kunci salah / data dirusak.
- * Auth tag GCM otomatis jadi mekanisme verifikasi integritas + kebenaran kunci.
- */
 function aes_decrypt(string $ciphertext, string $key, string $iv, string $tag)
 {
     return openssl_decrypt($ciphertext, 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $iv, $tag);
