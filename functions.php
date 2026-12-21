@@ -27,11 +27,6 @@ function derive_key_from_password(string $password, string $salt): string
     return hash_pbkdf2('sha256', $password, $salt, 100000, 32, true);
 }
 
-/**
- * Hapus file secara aman: timpa isinya dengan data acak sebelum unlink,
- * supaya tidak mudah direcovery lewat forensik disk (defense-in-depth,
- * bukan jaminan mutlak terutama pada SSD dengan wear-leveling).
- */
 function secure_delete_file(string $path): void
 {
     if (!is_file($path)) {
