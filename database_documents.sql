@@ -84,10 +84,6 @@ CREATE TABLE IF NOT EXISTS documents (
     INDEX idx_share_token (share_token)
 ) ENGINE=InnoDB;
 
--- =====================================================
--- document_access_log
--- Rate limiting & audit untuk percobaan buka dokumen via password
--- =====================================================
 CREATE TABLE IF NOT EXISTS document_access_log (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     document_id INT UNSIGNED NOT NULL,
