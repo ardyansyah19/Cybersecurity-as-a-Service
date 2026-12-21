@@ -36,10 +36,6 @@ CREATE TABLE IF NOT EXISTS documents (
     INDEX idx_share_token (share_token)
 ) ENGINE=InnoDB;
 
--- =====================================================
--- document_access_log
--- Rate limiting & audit untuk percobaan buka dokumen via password
--- =====================================================
 CREATE TABLE IF NOT EXISTS document_access_log (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     document_id INT UNSIGNED NOT NULL,
@@ -55,14 +51,6 @@ CREATE TABLE IF NOT EXISTS document_access_log (
 -- =====================================================
 USE secure_login_db;
 
--- =====================================================
--- documents
--- Setiap file disimpan dalam bentuk TERENKRIPSI (AES-256-GCM) di disk.
--- Kunci enkripsi file (DEK) TIDAK PERNAH disimpan polos:
---   - pw_wrapped_dek  = DEK yang dibungkus pakai kunci turunan dari PASSWORD dokumen
---   - owner_wrapped_dek = DEK yang dibungkus pakai MASTER KEY server (khusus pemilik/pengirim)
--- Dengan begitu, tanpa password ATAU tanpa master key, file tidak bisa dibuka sama sekali.
--- =====================================================
 CREATE TABLE IF NOT EXISTS documents (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     share_token CHAR(64) NOT NULL UNIQUE,          -- token acak 256-bit untuk URL berbagi (anti-tebak)
