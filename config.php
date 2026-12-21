@@ -207,31 +207,3 @@ try {
     http_response_code(500);
     die('Terjadi kesalahan pada server. Silakan coba lagi nanti.');
 }
-
-// =====================================================
-// Security headers (kirim di setiap request)
-// =====================================================
-// Nonce unik per-request untuk CSP -> hilangkan kebutuhan 'unsafe-inline' pada script.
-// Semua tag <script> inline WAJIB pakai nonce ini: <script nonce="<?= csp_nonce() ?>">
-$GLOBALS['__CSP_NONCE'] = base64_encode(random_bytes(16));
-
-function csp_nonce(): string
-{
-    return $GLOBALS['__CSP_NONCE'];
-}
-
-header('X-Frame-Options: DENY');                          // anti clickjacking
-header('X-Content-Type-Options: nosniff');                // anti MIME sniffing
-header('X-XSS-Protection: 1; mode=block');
-header('Referrer-Policy: strict-origin-when-cross-origin');
-header('Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()');
-header(
-    "Content-Security-Policy: default-src 'self'; " .
-    "script-src 'self' 'nonce-" . csp_nonce() . "'; " .
-    "style-src 'self' 'unsafe-inline'; " .
-    "img-src 'self' data:; " .
-    "object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
-);
-if (isset($_SERVER['HTTPS'])) {
-    header('Strict-Transport-Security: max-age=63072000; includeSubDomains; preload');
-}
