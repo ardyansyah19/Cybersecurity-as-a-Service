@@ -145,12 +145,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $scheme = isset($_SERVER['HTTPS']) ? 'https' : 'http';
                 $resetLink = $scheme . '://' . $_SERVER['HTTP_HOST'] . dirname($_SERVER['SCRIPT_NAME']) . '/reset_password.php?token=' . $token;
 
-                // =========================================================
-                // PRODUKSI: kirim $resetLink lewat EMAIL (mail()/SMTP/API
-                // seperti SES/SendGrid), JANGAN PERNAH ditampilkan di layar.
-                // Ditampilkan di sini HANYA supaya demo bisa dites tanpa
-                // server email sungguhan.
-                // =========================================================
                 $devResetLink = $resetLink;
             }
         }
