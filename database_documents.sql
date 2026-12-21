@@ -46,9 +46,6 @@ CREATE TABLE IF NOT EXISTS document_access_log (
     INDEX idx_doc_ip_time (document_id, ip_address, attempted_at)
 ) ENGINE=InnoDB;
 - =====================================================
--- TAMBAHAN SKEMA: FITUR BERBAGI DOKUMEN TERENKRIPSI
--- Jalankan setelah database.sql
--- =====================================================
 USE secure_login_db;
 
 CREATE TABLE IF NOT EXISTS documents (
