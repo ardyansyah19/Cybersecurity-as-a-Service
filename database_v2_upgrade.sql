@@ -1,11 +1,5 @@
--- =====================================================
--- MIGRASI v2 — Jalankan SETELAH database.sql dan database_documents.sql
--- =====================================================
 USE secure_login_db;
 
--- ---- 2FA & tracking login pada tabel users ----
--- two_factor_secret sekarang menyimpan secret TOTP dalam bentuk TERENKRIPSI
--- (format: base64(iv).base64(tag).base64(ciphertext)) — bukan plaintext.
 ALTER TABLE users
     ADD COLUMN IF NOT EXISTS two_factor_enabled TINYINT(1) NOT NULL DEFAULT 0 AFTER two_factor_secret,
     ADD COLUMN IF NOT EXISTS last_login_at DATETIME NULL DEFAULT NULL,
