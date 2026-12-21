@@ -78,7 +78,3 @@ ALTER TABLE documents
     ADD COLUMN IF NOT EXISTS encrypted_filename VARCHAR(512) NULL AFTER original_filename,
     ADD COLUMN IF NOT EXISTS filename_iv VARCHAR(32) NULL AFTER encrypted_filename,
     ADD COLUMN IF NOT EXISTS filename_tag VARCHAR(32) NULL AFTER filename_iv;
-
--- Catatan: dokumen yang diupload SEBELUM migrasi ini masih memakai kolom
--- original_filename (plaintext). Dokumen baru akan pakai kolom terenkripsi.
--- Kode aplikasi (doc_functions.php) sudah menangani kedua kasus ini.
