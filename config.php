@@ -41,9 +41,6 @@ define('ALLOWED_DOC_TYPES', [
     'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 ]);
 
-// =====================================================
-// Hardened session settings — HARUS di-set sebelum session_start()
-// =====================================================
 ini_set('session.use_strict_mode', '1');       
 ini_set('session.use_only_cookies', '1');      
 ini_set('session.cookie_httponly', '1');       
