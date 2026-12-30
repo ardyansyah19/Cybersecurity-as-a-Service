@@ -44,10 +44,10 @@ define('ALLOWED_DOC_TYPES', [
 // =====================================================
 // Hardened session settings — HARUS di-set sebelum session_start()
 // =====================================================
-ini_set('session.use_strict_mode', '1');       // tolak session ID yang tidak dikenal
-ini_set('session.use_only_cookies', '1');      // session ID hanya via cookie, bukan URL
-ini_set('session.cookie_httponly', '1');       // cookie tidak bisa diakses JavaScript (anti XSS-theft)
-ini_set('session.cookie_samesite', 'Strict');  // anti CSRF lintas situs
+ini_set('session.use_strict_mode', '1');       
+ini_set('session.use_only_cookies', '1');      
+ini_set('session.cookie_httponly', '1');       
+ini_set('session.cookie_samesite', 'Strict');  
 ini_set('session.cookie_secure', isset($_SERVER['HTTPS']) ? '1' : '0'); // cookie hanya via HTTPS jika tersedia
 ini_set('session.gc_maxlifetime', (string) SESSION_LIFETIME);
 session_name('SECUREAPPSESSID'); // ganti nama default PHPSESSID agar tidak mudah dikenali
