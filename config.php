@@ -6,8 +6,6 @@ ini_set('display_errors', '0');   // matikan tampilan error ke user
 ini_set('log_errors', '1');
 ini_set('error_log', __DIR__ . '/logs/error.log');
 
-// ---- Kredensial database ----
-// Sebaiknya ambil dari environment variable, bukan hardcode.
 define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
 define('DB_NAME', getenv('DB_NAME') ?: 'secure_login_db');
 define('DB_USER', getenv('DB_USER') ?: 'db_user');
@@ -85,9 +83,6 @@ if (!isset($_SESSION['ua_hash'])) {
     exit;
 }
 
-// =====================================================
-// Koneksi database via PDO (SELALU pakai prepared statements)
-// =====================================================
 try {
     $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=' . DB_CHARSET;
     $pdo = new PDO($dsn, DB_USER, DB_PASS, [
